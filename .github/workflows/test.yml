@@ -28,7 +28,7 @@ jobs:
 
   list-runners-to-test:
     name: List Runners to Test
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     outputs:
       runners: ${{steps.read_json.outputs.runners}}
     steps:
@@ -42,7 +42,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix: ${{fromJSON(needs.list-runners-to-test.outputs.runners)}}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
         with:
