@@ -28,7 +28,7 @@ jobs:
 
   list-runners-to-test:
     name: List Runners to Test
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     outputs:
       runners: ${{steps.read_json.outputs.runners}}
     steps:
